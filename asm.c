@@ -1223,7 +1223,9 @@ void pass2()
                                     fprintf(objectfile, "D");
                                     prn_line[9] = '2';
                                     prn_line[10] = '0' + rb;
-                                    fprintf(objectfile, "%c", 56 + rb);
+                                    n = 8 + rb;
+                                    if (n > 9) n += 7;
+                                    fprintf(objectfile, "%c", '0' + n);
                                 }
                                 strncpy(hex_number, dec_hex(number), HEXDIGITS);
                                 prn_line[12] = hex_number[2];
