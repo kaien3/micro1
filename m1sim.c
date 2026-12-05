@@ -730,11 +730,13 @@ XOROp()
 void
 exec_ALF()
 {
-    if (ALF == 5) {                     /* IAL */
-        ALF = (IR >> 4) & 0x7;
+    MInt op = ALF;
+
+    if (op == 5) {                     /* IAL */
+        op = (IR >> 12) & 0x7;
     }
 
-    switch (ALF) {
+    switch (op) {
     case 0: ADDOp(); break;             /* ADD */
     case 1: SUBOp(); break;             /* SUB */
     case 2: ANDOp(); break;             /* AND */
