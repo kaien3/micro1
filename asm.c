@@ -114,7 +114,7 @@ void open_files()
         if (cp != NULL) *cp = '\0';             /* remove newline */
 
         while (sname[0] == ' ')
-            strncpy(&sname[0], &sname[0]+1, MAXFNAMESIZE-1);
+            memmove(&sname[0], &sname[0]+1, MAXFNAMESIZE-1);
     } while (strlen(sname) <= 0);
 
     if ((cp = strchr(sname, ' ')) != NULL)
@@ -1630,7 +1630,7 @@ void pass2()
                         skip_space();
 
                     if (ch == ':') {
-                        strncpy(&prn_line[6], &prn_line[6+8], MAXLINESIZE-15);
+                        memmove(&prn_line[6], &prn_line[6+8], MAXLINESIZE-15);
                         strncat(prn_line, ":       ", MAXLINESIZE);
                         prn_line[23] = '\0';    /* truncate to 23 chars */
                         read_ch();
