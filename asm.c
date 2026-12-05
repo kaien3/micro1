@@ -735,6 +735,9 @@ void get_address(bool *err)
 
     if (ch == '*') {
         size_t len = strlen(prn_line);
+
+        number = address;
+
         if (len <= MAXLINESIZE-1) {
             prn_line[len  ] = ch;
             prn_line[len+1] = '\0';
