@@ -677,8 +677,8 @@ void get_const(bool *err)
         if (ch != '\n' && ch != '\0') {
             size_t len = strlen(prn_line);
             if (len <= MAXLINESIZE-1) {
-                prn_line[len  ] = '\'';
-                prn_line[len  ] = '\0';
+                prn_line[len  ] = ch;
+                prn_line[len+1] = '\0';
             }
 
             number = ch;
@@ -686,13 +686,12 @@ void get_const(bool *err)
             if (ch != '\n' && ch != '\0') {
                 size_t len = strlen(prn_line);
                 if (len <= MAXLINESIZE-1) {
-                    prn_line[len  ] = '\'';
-                    prn_line[len  ] = '\0';
+                    prn_line[len  ] = ch;
+                    prn_line[len+1] = '\0';
                 }
 
-                number = ch;
-                read_ch();
                 number = number * 256 + ch;
+                read_ch();
             }
             else {
                 number = number * 256 + 32;     /* 32 means space ? */
