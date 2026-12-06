@@ -1680,6 +1680,18 @@ void EX_STATEMENT()
         GET_TOKEN();
 }
 /* end of EX_STATEMENT*/
+/* start of NEXT_IS_ADD */
+bool NEXT_IS_ADD()
+{
+    while (CH == '\t' || CH == ' ') {
+        if (MODE_S)
+            fprintf(SOFP, "%c", CH);
+        CH = fgetc(SIFP);
+        CH = toupper(CH);
+    }
+    return CH == '+';
+}
+/* end of NEXT_IS_ADD */
 /* start of MICRO_INSTRUCTION */
 void MICRO_INSTRUCTION()
 {
@@ -1710,8 +1722,8 @@ void MICRO_INSTRUCTION()
             GET_TOKEN();
 
         if (!TER && ((TOKEN >= TIF && TOKEN <= RET) ||
-                     TOKEN == IOP || TOKEN == IRA || TOKEN == IAB ||
-                     TOKEN == NSQ))
+                     TOKEN == IOP || (TOKEN == IRA && !NEXT_IS_ADD()) ||
+                     TOKEN == IAB || TOKEN == NSQ))
             TEST_STATEMENT();
         if (!TER && (TOKEN == TREAD || TOKEN == TWRITE))
             MEM_STATEMENT();
