@@ -482,14 +482,14 @@ void IDNT_HANDLE()
         while (CH == ' ' || CH == '\t') {
             if (MODE_S)
                 fprintf(SOFP, "%c", CH);
-	    CH = fgetc(SIFP);
-	    CH = toupper(CH);
-	}
+            CH = fgetc(SIFP);
+            CH = toupper(CH);
+        }
 
         if (CH == '+')
-	    TOKEN = INA;    /* EX-statement */
+            TOKEN = INA;    /* EX-statement */
         else
-	    TOKEN = IRA;
+            TOKEN = IRA;
     }
     else if (!strncmp(IDENT, "IRB", 8))
         TOKEN = IRB;
