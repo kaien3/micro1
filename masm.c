@@ -478,8 +478,19 @@ void IDNT_HANDLE()
         TOKEN = IOP;
     else if (!strncmp(IDENT, "IR", 8))
         TOKEN = IR;
-    else if (!strncmp(IDENT, "IRA", 8))
-        TOKEN = IRA;
+    else if (!strncmp(IDENT, "IRA", 8)) {
+        while (CH == ' ' || CH == '\t') {
+            if (MODE_S)
+                fprintf(SOFP, "%c", CH);
+	    CH = fgetc(SIFP);
+	    CH = toupper(CH);
+	}
+
+        if (CH == '+')
+	    TOKEN = INA;    /* EX-statement */
+        else
+	    TOKEN = IRA;
+    }
     else if (!strncmp(IDENT, "IRB", 8))
         TOKEN = IRB;
     else if (!strncmp(IDENT, "LBUS", 8))
@@ -1642,7 +1653,7 @@ void EX_STATEMENT()
     if (TPMIDCODE->RB == LLT)
         ERROR(15);
     else if (!((TOKEN >= C && TOKEN <= IRB) ||
-               TOKEN == IRA ||
+               TOKEN == INA ||
                TOKEN == IO ||
                TOKEN == IR ||
                TOKEN == FLS ||
@@ -1660,7 +1671,8 @@ void EX_STATEMENT()
         case IR: EX_IS_IR(); break;
         case IO: EX_IS_IO(); break;
         case TEXECUTE: EX_IS_EXECUTE(); break;
-        case IRA: EX_IS_IRA(); break;
+	  /*        case IRA: EX_IS_IRA(); break;*/
+	case INA: EX_IS_IRA(); break;
         case IRB: EX_IS_IRB(); break;
         case TSET:
         case OV:
@@ -1721,7 +1733,7 @@ void MICRO_INSTRUCTION()
             OP_STATEMENT();
             if (!TER &&
                 ((TOKEN >= C && TOKEN <= IRB) ||
-                 TOKEN == IRA || TOKEN == IO || TOKEN == IR ||
+                 TOKEN == INA || TOKEN == IO || TOKEN == IR ||
                  TOKEN == FLS || TOKEN == NEX || TOKEN == T))
                 EX_STATEMENT();
         }
@@ -1731,7 +1743,7 @@ void MICRO_INSTRUCTION()
                 OP_STATEMENT();
                 if (!TER &&
                     ((TOKEN >= C && TOKEN <= IRB) ||
-                     TOKEN == IRA || TOKEN == IO || TOKEN == IR ||
+                     TOKEN == INA || TOKEN == IO || TOKEN == IR ||
                      TOKEN == FLS || TOKEN == NEX || TOKEN == T))
                     EX_STATEMENT();
             }
@@ -1740,7 +1752,7 @@ void MICRO_INSTRUCTION()
         }
         if (!TER &&
             ((TOKEN >= C && TOKEN <= IRB) ||
-             TOKEN == IRA || TOKEN == IO || TOKEN == IR ||
+             TOKEN == INA || TOKEN == IO || TOKEN == IR ||
              TOKEN == FLS || TOKEN == NEX || TOKEN == T))
             EX_STATEMENT();
     }
